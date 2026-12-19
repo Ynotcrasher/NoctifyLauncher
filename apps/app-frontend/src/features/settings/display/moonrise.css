@@ -1,0 +1,28 @@
+html.moonrise #app {
+	--color-brand: var(--moon);
+	--color-brand-highlight: color-mix(in srgb, var(--moon) 17%, transparent);
+	--color-bg: #151721;
+	--color-raised-bg: #20222e;
+	--color-base: #c3c6d9;
+	--color-contrast: #f5f6ff;
+	--surface-1: #151721;
+	--surface-2: #20222e;
+	--surface-3: #282b38;
+	--pane: color-mix(in srgb, #161823 var(--density), transparent);
+}
+html.moonrise .app-grid-layout {
+	background: var(--wall) center / cover no-repeat,
+		radial-gradient(ellipse at 86% 9%, #51436d99, transparent 53%),
+		radial-gradient(1px 1px at 30px 21px, #cad4ff, transparent) 0 0 / 121px 109px,
+		radial-gradient(1.3px 1.3px at 67px 79px, #a4acdb, transparent) 0 0 / 173px 137px,
+		#10121d !important;
+}
+html.moonrise :is(.app-grid-navbar, .app-contents, .app-sidebar) {
+	background: var(--pane) !important;
+	backdrop-filter: var(--glass);
+}
+html.moonrise.still *, html.moonrise.still *::before, html.moonrise.still *::after {
+	transition: none !important;
+	animation: none !important;
+	scroll-behavior: auto !important;
+}

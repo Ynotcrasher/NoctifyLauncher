@@ -101,3 +101,24 @@ apps/frontend/src/public/robots.txt
 
 packages/tooling-config/script-utils/import-sort.js
 references/
+
+# Noctify local archives, build artifacts and credentials
+/*.tar.gz
+/*.zip
+*.AppImage
+*.deb
+*.rpm
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.rlib
+*.log
+.pnpm-store/
+.gradle/
+.env.local
+.env.*.local
+*.key
+*.p12
+*.pem

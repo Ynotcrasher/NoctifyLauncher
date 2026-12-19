@@ -1,3 +1,4 @@
+import './features/settings/display/moonrise'
 import 'overlayscrollbars/overlayscrollbars.css'
 
 import { installTooltipDirective } from '@modrinth/ui'

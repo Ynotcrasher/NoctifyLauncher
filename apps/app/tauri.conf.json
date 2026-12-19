@@ -56,14 +56,14 @@
 			}
 		]
 	},
-	"productName": "Modrinth App",
+	"productName": "Noctify Launcher",
 	"version": "../app-frontend/package.json",
-	"mainBinaryName": "Modrinth App",
-	"identifier": "ModrinthApp",
+	"mainBinaryName": "Noctify Launcher",
+	"identifier": "dev.ynotcrasher.noctifylauncher",
 	"plugins": {
 		"deep-link": {
 			"desktop": {
-				"schemes": ["modrinth"]
+				"schemes": ["noctify-moonrise"]
 			},
 			"mobile": []
 		}
@@ -78,7 +78,8 @@
 				"fullscreen": false,
 				"height": 800,
 				"resizable": true,
-				"title": "Modrinth App",
+				"title": "Noctify Launcher — Moonrise",
+				"backgroundColor": "#171921",
 				"label": "main",
 				"width": 1280,
 				"minHeight": 700,

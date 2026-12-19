@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Moonrise from "./Moonrise.vue"
 import {
 	AppearanceSettingsLayout,
 	injectAuth,
@@ -154,5 +155,6 @@ provideAppearanceSettings({
 </script>
 
 <template>
+	<Moonrise />
 	<AppearanceSettingsLayout />
 </template>
