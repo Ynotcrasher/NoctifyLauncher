@@ -1,0 +1,65 @@
+name: Noctify Windows preview
+on:
+  push:
+    branches:
+      - noctify/moonrise-studio
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noctify-windows-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      TURBO_TELEMETRY_DISABLED: '1'
+      SQLX_OFFLINE: 'true'
+      CARGO_TERM_COLOR: always
+      MODRINTH_EXTERNAL_UPDATE_PROVIDER: moonrise
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup pinned Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup target add x86_64-pc-windows-msvc --toolchain 1.95.0
+      - name: Enable project pnpm
+        shell: pwsh
+        run: |
+          corepack enable
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pnpm --version
+      - name: Prepare app environment
+        shell: pwsh
+        run: Copy-Item packages/app-lib/.env.prod packages/app-lib/.env
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Extract frontend translations
+        run: pnpm --filter @modrinth/app-frontend run intl:extract
+      - name: Build unsigned Noctify installer
+        run: pnpm --filter @modrinth/app run tauri build --target x86_64-pc-windows-msvc --bundles nsis
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noctify-Launcher-Moonrise-Windows-x64
+          path: target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 7
