@@ -4,57 +4,65 @@
 
 <p align="center">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-7796ef?style=flat-square&logo=windows" />
-  <img alt="Preview" src="https://img.shields.io/badge/channel-preview-8e91d8?style=flat-square" />
-  <img alt="Built with Tauri" src="https://img.shields.io/badge/desktop-Tauri-5788e8?style=flat-square&logo=tauri" />
+  <img alt="Предварительная версия" src="https://img.shields.io/badge/channel-preview-8e91d8?style=flat-square" />
+  <img alt="Tauri" src="https://img.shields.io/badge/desktop-Tauri-5788e8?style=flat-square&logo=tauri" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/releases"><b>Releases</b></a> ·
-  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio"><b>Moonrise source</b></a> ·
-  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/issues"><b>Feedback</b></a>
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/releases"><b>Релизы</b></a> ·
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio"><b>Исходный код Moonrise</b></a> ·
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/issues"><b>Обратная связь</b></a>
 </p>
 
-# Make Minecraft yours.
+<p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-**Noctify Launcher** is an independent, customization-focused Minecraft launcher derived from the open-source Modrinth App. Moonrise Studio puts the look and feel of your launcher in your hands.
+# Твой Minecraft. Твоя атмосфера.
+
+**Noctify Launcher** — независимый лаунчер Minecraft на основе открытого исходного кода Modrinth App, созданный с упором на персонализацию интерфейса. Встроенный редактор Moonrise Studio позволяет настроить внешний вид лаунчера под себя.
 
 ## Moonrise Studio
 
-| | |
+| Возможность | Описание |
 | :--- | :--- |
-| **Live themes** | Angel, Obsidian and Afterlife presets, with instant preview. |
-| **Custom backgrounds** | A starfield, your own image (JPG, PNG, WebP) or muted video (MP4, WebM). |
-| **Glass & color** | Accent, panel and text colors; opacity, blur, rounding and dimming. |
-| **Motion control** | Toggle decorative animation or pause it when the launcher loses focus. |
-| **Gaming-friendly** | Video and decorative animations pause while Minecraft runs. |
-| **Portable themes** | Export and import your appearance settings as JSON. |
+| **Живые темы** | Готовые пресеты Angel, Obsidian и Afterlife с мгновенным предпросмотром. |
+| **Свои обои** | Звёздное небо, изображения JPG, PNG, WebP или видео MP4, WebM без звука. |
+| **Стекло и цвет** | Настройка цвета акцента, панелей и текста, прозрачности, размытия, скругления и затемнения фона. |
+| **Управление анимациями** | Отключение декоративных эффектов и пауза при потере фокуса лаунчера. |
+| **Игровой режим** | При запуске Minecraft видео и декоративные анимации приостанавливаются. |
+| **Обмен темами** | Импорт и экспорт настроек оформления в формате JSON. |
 
-## Windows preview
+## Скачать для Windows
 
-The first Moonrise Studio Windows x64 build is available as a **temporary signed-in GitHub Actions artifact**:
+Первая тестовая сборка Moonrise Studio для Windows x64 доступна в виде **временного артефакта GitHub Actions** (требуется вход в GitHub и доступ к репозиторию).
 
-[Windows preview — build 50678340296](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296)
+**[Скачать тестовую сборку Windows x64](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296)**
 
-The preview is an unsigned NSIS setup executable inside a ZIP. Extract the archive and run the installer. The artifact expires on December 27, 2026; it is not a permanent public download. Public release binaries, when ready, will be listed on [Releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases).
+1. Открой страницу сборки и найди раздел Artifacts.
+2. Скачай архив Noctify-Launcher-Moonrise-Windows-x64.
+3. Распакуй ZIP и запусти установщик EXE.
 
-After installation, open the launcher settings and find Moonrise Studio under Display. For the lightest visual setup, use an image background and set blur to zero.
+Установщик NSIS не имеет цифровой подписи. Срок хранения артефакта — до 27 декабря 2026 года. Постоянные публичные сборки будут появляться в разделе [Releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases), когда будут готовы к распространению.
 
-> Preview software: Windows x64 is the currently tested target. A Linux or macOS build has not been verified for this version. Some inherited branding remains and needs review before public distribution.
+После установки открой настройки внешнего вида лаунчера (Display → Moonrise Studio). Для минимальной нагрузки используй статичный фон и отключи размытие.
 
-## For developers
+> Это предварительная версия. На данный момент проверена сборка Windows x64; Linux и macOS для этой версии ещё не тестировались. Перед публичным распространением необходимо проверить и удалить оставшиеся элементы оригинального брендинга.
 
-The tested customization work is on [`noctify/moonrise-studio`](https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio). This repository retains the upstream monorepo structure:
+## Разработчикам
 
-- `apps/app-frontend` — desktop UI and Moonrise Studio
-- `apps/app` — Tauri desktop application
-- `packages/app-lib` — launcher engine
+Проверенная версия Moonrise Studio находится в ветке [`noctify/moonrise-studio`](https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio). В проекте сохранена структура исходного монорепозитория:
 
-See the [upstream development guide](https://docs.modrinth.com/contributing/theseus/) and the [Windows build workflow](https://github.com/Ynotcrasher/NoctifyLauncher/blob/noctify/moonrise-studio/.github/workflows/noctify-windows-preview.yml).
+- `apps/app-frontend` — интерфейс лаунчера и Moonrise Studio.
+- `apps/app` — настольное приложение на Tauri.
+- `packages/app-lib` — ядро лаунчера.
 
-## Credits & license
+Подробнее: [документация по разработке](https://docs.modrinth.com/contributing/theseus/) и [процесс сборки Windows](https://github.com/Ynotcrasher/NoctifyLauncher/blob/noctify/moonrise-studio/.github/workflows/noctify-windows-preview.yml).
 
-Noctify Launcher is maintained by [Ynotcrasher](https://github.com/Ynotcrasher). It is an independent fork, not an official Modrinth product, and is not endorsed by Rinth, Inc.
+## Авторы и лицензия
 
-Thanks to the [Modrinth contributors](https://github.com/modrinth/code) for the original launcher and monorepo. Upstream code and notices remain under their respective package licenses; see [COPYING.md](COPYING.md) and each package's license. Modrinth branding is not licensed for reuse without permission.
+Noctify Launcher разрабатывается [Ynotcrasher](https://github.com/Ynotcrasher).
+
+Это независимый форк, не являющийся официальным продуктом Modrinth и не одобренный Rinth, Inc.
+
+Благодарность [разработчикам Modrinth](https://github.com/modrinth/code) за оригинальный лаунчер и монорепозиторий. Исходный код и уведомления об авторских правах распространяются на условиях соответствующих лицензий отдельных пакетов. Подробнее — в [COPYING.md](COPYING.md) и файлах лицензий. Использование оригинального брендинга Modrinth без разрешения не допускается.
 
 <p align="center"><sub>NOCTIFY · MOONRISE STUDIO</sub></p>
