@@ -1,28 +1,61 @@
+html.moonrise {
+	color-scheme: dark;
+}
 html.moonrise #app {
 	--color-brand: var(--moon);
 	--color-brand-highlight: color-mix(in srgb, var(--moon) 17%, transparent);
-	--color-bg: #151721;
-	--color-raised-bg: #20222e;
-	--color-base: #c3c6d9;
-	--color-contrast: #f5f6ff;
-	--surface-1: #151721;
-	--surface-2: #20222e;
-	--surface-3: #282b38;
-	--pane: color-mix(in srgb, #161823 var(--density), transparent);
+	--color-brand-shadow: color-mix(in srgb, var(--moon) 25%, transparent);
+	--color-bg: var(--moon-surface);
+	--color-raised-bg: color-mix(in srgb, var(--moon-surface) 90%, white);
+	--color-base: color-mix(in srgb, var(--moon-text) 78%, var(--moon-surface));
+	--color-contrast: var(--moon-text);
+	--surface-1: var(--moon-surface);
+	--surface-2: color-mix(in srgb, var(--moon-surface) 90%, white);
+	--surface-3: color-mix(in srgb, var(--moon-surface) 83%, white);
+	--radius-xl: var(--moon-radius);
+	--radius-lg: calc(var(--moon-radius) * .75);
+	--radius-md: calc(var(--moon-radius) * .55);
+	--pane: color-mix(in srgb, var(--moon-surface) var(--density), transparent);
+	--font-standard: var(--moon-font);
+	font-family: var(--moon-font);
+	position: relative;
+	z-index: 1;
 }
 html.moonrise .app-grid-layout {
-	background: var(--wall) center / cover no-repeat,
+	background: linear-gradient(rgb(0 0 0 / var(--moon-shade)), rgb(0 0 0 / var(--moon-shade))),
+		var(--wall) center / cover no-repeat,
 		radial-gradient(ellipse at 86% 9%, #51436d99, transparent 53%),
 		radial-gradient(1px 1px at 30px 21px, #cad4ff, transparent) 0 0 / 121px 109px,
 		radial-gradient(1.3px 1.3px at 67px 79px, #a4acdb, transparent) 0 0 / 173px 137px,
 		#10121d !important;
 }
+html.moonrise.moonrise-video .app-grid-layout {
+	background: rgb(0 0 0 / var(--moon-shade)) !important;
+}
+.noctify-wallpaper-video {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+	z-index: 0;
+	visibility: hidden;
+}
+html.moonrise.moonrise-video .noctify-wallpaper-video {
+	visibility: visible;
+}
 html.moonrise :is(.app-grid-navbar, .app-contents, .app-sidebar) {
 	background: var(--pane) !important;
 	backdrop-filter: var(--glass);
 }
-html.moonrise.still *, html.moonrise.still *::before, html.moonrise.still *::after {
-	transition: none !important;
-	animation: none !important;
+html.moonrise.still :is(.app-grid-layout, .app-contents) *,
+html.moonrise.still :is(.app-grid-layout, .app-contents) *::before,
+html.moonrise.still :is(.app-grid-layout, .app-contents) *::after {
+	transition-duration: 0s !important;
+	animation-duration: 0s !important;
 	scroll-behavior: auto !important;
+}
+html.moonrise.moonrise-video #app {
+	background: transparent !important;
 }
