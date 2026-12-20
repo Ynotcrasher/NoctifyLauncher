@@ -72,6 +72,7 @@ import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import { getReusableStoredAccount } from '@/app/runtime/reusable-stored-account'
 import { useAppZoom } from '@/app/runtime/use-app-zoom'
+import { useMoonriseProcesses } from '@/app/runtime/use-moonrise-processes'
 import { useRouteLoading } from '@/app/runtime/use-route-loading'
 import { useSharedInstanceLockSync } from '@/app/runtime/use-shared-instance-lock-sync'
 import RouteScope from '@/app/shell/RouteScope.vue'
@@ -213,6 +214,7 @@ const quickInstances = useQuickInstanceLimit()
 const router = useRouter()
 const route = useRoute()
 const { channel: appEventChannel, events: appEvents } = setupAppEventsProvider()
+useMoonriseProcesses(appEvents)
 useInstanceMetadataRefresh(appEvents)
 const breadcrumbManager = createBreadcrumbManager()
 provideBreadcrumbManager(breadcrumbManager)
