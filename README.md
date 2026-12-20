@@ -1,54 +1,60 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+<p align="center">
+  <img src="docs/noctify-banner.svg" alt="Noctify Launcher — Moonrise Studio" width="100%" />
+</p>
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+<p align="center">
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-7796ef?style=flat-square&logo=windows" />
+  <img alt="Preview" src="https://img.shields.io/badge/channel-preview-8e91d8?style=flat-square" />
+  <img alt="Built with Tauri" src="https://img.shields.io/badge/desktop-Tauri-5788e8?style=flat-square&logo=tauri" />
+</p>
 
-## Modrinth Monorepo
+<p align="center">
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/releases"><b>Releases</b></a> ·
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio"><b>Moonrise source</b></a> ·
+  <a href="https://github.com/Ynotcrasher/NoctifyLauncher/issues"><b>Feedback</b></a>
+</p>
 
-Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+# Make Minecraft yours.
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+**Noctify Launcher** is an independent, customization-focused Minecraft launcher derived from the open-source Modrinth App. Moonrise Studio puts the look and feel of your launcher in your hands.
 
-## Development
+## Moonrise Studio
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+| | |
+| :--- | :--- |
+| **Live themes** | Angel, Obsidian and Afterlife presets, with instant preview. |
+| **Custom backgrounds** | A starfield, your own image (JPG, PNG, WebP) or muted video (MP4, WebM). |
+| **Glass & color** | Accent, panel and text colors; opacity, blur, rounding and dimming. |
+| **Motion control** | Toggle decorative animation or pause it when the launcher loses focus. |
+| **Gaming-friendly** | Video and decorative animations pause while Minecraft runs. |
+| **Portable themes** | Export and import your appearance settings as JSON. |
 
-| Project       | Directory              | Guide                                                     |
-| ------------- | ---------------------- | --------------------------------------------------------- |
-| Website       | `apps/frontend`        | [Guide](https://docs.modrinth.com/contributing/knossos/)  |
-| App           | `apps/app`             | [Guide](https://docs.modrinth.com/contributing/theseus/)  |
-| API           | `apps/labrinth`        | [Guide](https://docs.modrinth.com/contributing/labrinth/) |
-| Documentation | `apps/docs`            | [Guide](https://docs.modrinth.com/contributing/docs/)     |
+## Windows preview
 
-Shared libraries live in `packages/`.
+The first Moonrise Studio Windows x64 build is available as a **temporary signed-in GitHub Actions artifact**:
 
-## Contributing
+[Windows preview — build 50678340296](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296)
 
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
+The preview is an unsigned NSIS setup executable inside a ZIP. Extract the archive and run the installer. The artifact expires on December 27, 2026; it is not a permanent public download. Public release binaries, when ready, will be listed on [Releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases).
 
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
+After installation, open the launcher settings and find Moonrise Studio under Display. For the lightest visual setup, use an image background and set blur to zero.
 
-## Sponsors
+> Preview software: Windows x64 is the currently tested target. A Linux or macOS build has not been verified for this version. Some inherited branding remains and needs review before public distribution.
 
-[![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
+## For developers
 
-Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
+The tested customization work is on [`noctify/moonrise-studio`](https://github.com/Ynotcrasher/NoctifyLauncher/tree/noctify/moonrise-studio). This repository retains the upstream monorepo structure:
 
-## Security
+- `apps/app-frontend` — desktop UI and Moonrise Studio
+- `apps/app` — Tauri desktop application
+- `packages/app-lib` — launcher engine
 
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
+See the [upstream development guide](https://docs.modrinth.com/contributing/theseus/) and the [Windows build workflow](https://github.com/Ynotcrasher/NoctifyLauncher/blob/noctify/moonrise-studio/.github/workflows/noctify-windows-preview.yml).
 
-## Support
+## Credits & license
 
-If you need help with the Modrinth web interface or app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
+Noctify Launcher is maintained by [Ynotcrasher](https://github.com/Ynotcrasher). It is an independent fork, not an official Modrinth product, and is not endorsed by Rinth, Inc.
 
-## License
+Thanks to the [Modrinth contributors](https://github.com/modrinth/code) for the original launcher and monorepo. Upstream code and notices remain under their respective package licenses; see [COPYING.md](COPYING.md) and each package's license. Modrinth branding is not licensed for reuse without permission.
 
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+<p align="center"><sub>NOCTIFY · MOONRISE STUDIO</sub></p>
