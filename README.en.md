@@ -33,11 +33,11 @@
 
 ## Windows preview
 
-The first Moonrise Studio Windows x64 build is available as a **temporary signed-in GitHub Actions artifact**:
+**[⬇ Download Noctify Launcher — Moonrise Studio (Windows x64, EXE)](https://github.com/Ynotcrasher/NoctifyLauncher/releases/download/v1.0.0-moonrise-preview/NoctifyLauncher-Moonrise-Windows-x64-Setup.exe)**
 
-[Windows preview — build 50678340296](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296)
+[All releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases) · [SHA-256](https://github.com/Ynotcrasher/NoctifyLauncher/releases/download/v1.0.0-moonrise-preview/SHA256SUMS.txt)
 
-The preview is an unsigned NSIS setup executable inside a ZIP. Extract the archive and run the installer. The artifact expires on December 27, 2026; it is not a permanent public download. Public release binaries, when ready, will be listed on [Releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases).
+The 34 MB unsigned NSIS setup executable is available directly from GitHub Releases. Download and run it without extracting any archive. Repository access is required while this project remains private.
 
 After installation, open the launcher settings and find Moonrise Studio under Display. For the lightest visual setup, use an image background and set blur to zero.
 
