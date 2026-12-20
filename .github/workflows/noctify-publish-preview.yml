@@ -1,0 +1,77 @@
+name: Publish Moonrise Windows preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/noctify-publish-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: noctify-moonrise-preview-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: '50678340296'
+      ARTIFACT_ID: '17388751956'
+      SOURCE_SHA: ec7419d04ebcc576c5faef0872dcb834d60c56f1
+      TAG: v1.0.0-moonrise-preview
+    steps:
+      - name: Verify the original successful Windows build
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" | jq -e --arg sha "$SOURCE_SHA" '.conclusion == "success" and .head_sha == $sha'
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID" | jq -e --argjson run "$RUN_ID" '.name == "Noctify-Launcher-Moonrise-Windows-x64" and .expired == false and .workflow_run.id == $run'
+      - name: Download original build and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID/zip" > original.zip
+          echo "5163aa7a7f53637cfb9ee28fea86d5e4afe7fea11460e7ae775d237dc3ac20c5  original.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+          mapfile -d '' -t installers < <(find original -type f -name '*-setup.exe' -print0)
+          [[ "${#installers[@]}" == 1 ]]
+          cp -- "${installers[0]}" release/NoctifyLauncher-Moonrise-Windows-x64-Setup.exe
+          test "$(head -c 2 release/NoctifyLauncher-Moonrise-Windows-x64-Setup.exe)" = MZ
+          (cd release && sha256sum *.exe > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Publish executable to GitHub Releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          ## Noctify Launcher — Moonrise Studio 🌙
+          
+          Первая тестовая сборка кастомизируемого Minecraft-лаунчера для Windows x64.
+          
+          - Пресеты Angel, Obsidian и Afterlife.
+          - Собственные статичные и видеообои.
+          - Настройка цвета, прозрачности, размытия, формы панелей и анимаций.
+          - Приостановка фоновых эффектов при запуске Minecraft.
+          - Импорт и экспорт тем JSON.
+          
+          **Скачать:** `NoctifyLauncher-Moonrise-Windows-x64-Setup.exe` — установщик NSIS, не требует распаковки архива.
+          `SHA256SUMS.txt` — контрольная сумма.
+          
+          Оригинальная сборка: [Windows CI #50678340296](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296).
+          Установщик не подписан. Предварительная Windows-сборка; Linux и macOS не проверялись.
+          Это независимый форк Modrinth App; оставшийся оригинальный брендинг требует ревизии перед публичным распространением.
+          
+          **EN:** Windows x64 Moonrise Studio preview. Download the standalone NSIS installer. Unsigned; Linux and macOS not verified. Independent fork, not affiliated with Modrinth.
+          NOTES
+          if gh release view "$TAG" --json tagName > /dev/null 2>&1; then
+            gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq NoctifyLauncher-Moonrise-Windows-x64-Setup.exe
+            gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq SHA256SUMS.txt
+          else
+            gh release create "$TAG" release/*.exe release/SHA256SUMS.txt --target "$SOURCE_SHA" --title "Noctify Launcher | Moonrise Studio Preview" --notes-file notes.md --prerelease
+          fi
+          gh release view "$TAG" --json tagName,url,assets,isDraft,isPrerelease
