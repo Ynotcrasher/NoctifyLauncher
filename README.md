@@ -33,15 +33,11 @@
 
 ## Скачать для Windows
 
-Первая тестовая сборка Moonrise Studio для Windows x64 доступна в виде **временного артефакта GitHub Actions** (требуется вход в GitHub и доступ к репозиторию).
+**[⬇ Скачать Noctify Launcher — Moonrise Studio (Windows x64, EXE)](https://github.com/Ynotcrasher/NoctifyLauncher/releases/download/v1.0.0-moonrise-preview/NoctifyLauncher-Moonrise-Windows-x64-Setup.exe)**
 
-**[Скачать тестовую сборку Windows x64](https://github.com/Ynotcrasher/NoctifyLauncher/actions/runs/50678340296)**
+[Все релизы](https://github.com/Ynotcrasher/NoctifyLauncher/releases) · [SHA-256](https://github.com/Ynotcrasher/NoctifyLauncher/releases/download/v1.0.0-moonrise-preview/SHA256SUMS.txt)
 
-1. Открой страницу сборки и найди раздел Artifacts.
-2. Скачай архив Noctify-Launcher-Moonrise-Windows-x64.
-3. Распакуй ZIP и запусти установщик EXE.
-
-Установщик NSIS не имеет цифровой подписи. Срок хранения артефакта — до 27 декабря 2026 года. Постоянные публичные сборки будут появляться в разделе [Releases](https://github.com/Ynotcrasher/NoctifyLauncher/releases), когда будут готовы к распространению.
+Установщик NSIS (34 МБ) доступен непосредственно в GitHub Releases. Скачай и запусти EXE — распаковка не нужна. Установщик не подписан. Пока репозиторий приватный, для скачивания необходим доступ к нему.
 
 После установки открой настройки внешнего вида лаунчера (Display → Moonrise Studio). Для минимальной нагрузки используй статичный фон и отключи размытие.
 
